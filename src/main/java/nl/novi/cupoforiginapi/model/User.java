@@ -1,4 +1,4 @@
-package model;
+package nl.novi.cupoforiginapi.model;
 
 import jakarta.persistence.*;
 
@@ -9,10 +9,12 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-
     private Long id;
+    @Column(name = "name")
     private String name;
+    @Column(name = "email", unique = true)
     private String email;
+    @Column(name = "password")
     private String password;
     private String role;
 
@@ -45,3 +47,20 @@ public class User {
     }
 
     //Setters
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+}
+
