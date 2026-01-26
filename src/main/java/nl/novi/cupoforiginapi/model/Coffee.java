@@ -2,68 +2,98 @@ package nl.novi.cupoforiginapi.model;
 
 import jakarta.persistence.*;
 
-
+import java.util.List;
 
 @Entity
 @Table(name = "coffees")
 
 public class Coffee {
-    //name, roaster, origin, roast type,
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(name = "coffeeName")
-    private String coffeeName;
-    @Column(name = "roaster")
-    private String roaster;
-    @Column(name = "origin")
-    private String origin;
-    @Column(name = "roastType")
-    private String roastType;
 
+    @Column(nullable = false)
+    private String name;
 
+    @Column(nullable = false)
+    private String description;
+
+    @ManyToOne
+    @JoinColumn(name = "roaster_id", nullable = false)
+    private Roaster roaster;
+
+    @ManyToOne
+    @JoinColumn(name = "origin_id", nullable = false)
+    private Origin origin;
+
+    @OneToMany(mappedBy = "coffee", cascade = CascadeType.ALL)
+    private List<Recipe> recipes;
+
+    @OneToMany(mappedBy = "coffee", cascade = CascadeType.ALL)
+    private List<Rating> ratings;
+
+    // Constructors
     public Coffee() {
     }
 
-    public Coffee(Long id, String coffeeName, String roaster, String origin, String roastType) {
-        this.id = id;
-        this.coffeeName = coffeeName;
+    public Coffee(String name, Roaster roaster, Origin origin, String description) {
+        this.name = name;
         this.roaster = roaster;
         this.origin = origin;
-        this.roastType = roastType;
+        this.description = description;
     }
 
-
+    // Getters & Setters
     public Long getId() {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public String getName() {
+        return name;
     }
 
-    public String getRoaster() {
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Roaster getRoaster() {
         return roaster;
     }
 
-    public void setRoaster(String roaster) {
+    public void setRoaster(Roaster roaster) {
         this.roaster = roaster;
     }
 
-    public String getOrigin() {
+    public Origin getOrigin() {
         return origin;
     }
 
-    public void setOrigin(String origin) {
+    public void setOrigin(Origin origin) {
         this.origin = origin;
     }
 
-    public String getRoastType() {
-        return roastType;
+    public List<Recipe> getRecipes() {
+        return recipes;
     }
 
-    public void setRoastType(String roastType) {
-        this.roastType = roastType;
+    public void setRecipes(List<Recipe> recipes) {
+        this.recipes = recipes;
+    }
+
+    public List<Rating> getRatings() {
+        return ratings;
+    }
+
+    public void setRatings(List<Rating> ratings) {
+        this.ratings = ratings;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 }
-
