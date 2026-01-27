@@ -14,8 +14,8 @@ public class Origin {
     private Long id;
 
     private String country;
-    private String region; // optioneel, bv. provincie of stad
-    private String farm;   // optioneel, specifieke boerderij
+    private String region;
+    private String farm;
 
     // Een origin kan meerdere koffies hebben
     @OneToMany(mappedBy = "origin")

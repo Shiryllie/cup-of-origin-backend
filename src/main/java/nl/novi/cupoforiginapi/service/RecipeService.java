@@ -1,4 +1,4 @@
 package nl.novi.cupoforiginapi.service;
 
-public class AuthService {
+public class RecipeService {
 }

@@ -20,7 +20,6 @@ public class Recipe {
     private Integer waterMl;
     private Integer brewTimeSeconds;
 
-    // Relatie naar de gebruiker die het recept heeft aangemaakt
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;

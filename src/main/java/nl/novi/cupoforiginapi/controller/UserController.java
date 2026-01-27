@@ -1,10 +1,9 @@
 package nl.novi.cupoforiginapi.controller;
 
 import nl.novi.cupoforiginapi.model.User;
-import nl.novi.cupoforiginapi.service.AuthService;
 import nl.novi.cupoforiginapi.repository.UserRepository;
 import java.util.List;
-import org.springframework.http.HttpStatus;
+
 import org.springframework.web.bind.annotation.*;
 
 @RestController
