@@ -1,5 +1,7 @@
 package nl.novi.cupoforiginapi.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -16,7 +18,8 @@ public class Roaster {
     private String location; // optioneel, bv. stad of land
 
     // Een roaster kan meerdere koffies hebben
-    @OneToMany(mappedBy = "roaster")
+    @OneToMany(mappedBy = "roaster", cascade = CascadeType.ALL)
+    @JsonIgnore
     private List<Coffee> coffees;
 
     // Constructors

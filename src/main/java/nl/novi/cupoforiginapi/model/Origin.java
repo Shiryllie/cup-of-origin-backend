@@ -1,5 +1,6 @@
 package nl.novi.cupoforiginapi.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -18,6 +19,7 @@ public class Origin {
 
     // Een origin kan meerdere koffies hebben
     @OneToMany(mappedBy = "origin")
+    @JsonIgnore
     private List<Coffee> coffees;
 
     // Constructors
