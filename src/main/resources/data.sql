@@ -21,8 +21,8 @@ VALUES ('Ethiopian Light', 'Floral, citrus, bright', 1, 1),
        ('Huila Roast', 'Chocolate, nutty, balanced', 2, 2),
        ('Minas Classic', 'Smooth, chocolate, sweet', 3, 3);
 
-INSERT INTO users (name, email)
-VALUES ('John Doe', 'john.doe@example.com');
+INSERT INTO users (name, email, password, role)
+VALUES ('John Doe', 'john.doe@example.com', 'password1', 'ADMIN');
 --
-INSERT INTO users (name, email)
-VALUES ('Jane Smith', 'jane.smith@example.com');
+INSERT INTO users (name, email, password, role)
+VALUES ('Jane Smith', 'jane.smith@example.com', 'password2', 'USER');
