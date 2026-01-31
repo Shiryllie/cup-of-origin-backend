@@ -11,6 +11,8 @@ public class Recipe {
     private Long id;
 
     private String name;
+    @Column
+    private String brewMethod;
 
     @Column(length = 1000)
     private String description;
@@ -33,8 +35,9 @@ public class Recipe {
     public Recipe() {
     }
 
-    public Recipe(String name, String description, Integer coffeeGrams, Integer waterMl, Integer brewTimeSeconds, User user, Coffee coffee) {
+    public Recipe(String name,String brewMethod, String description, Integer coffeeGrams, Integer waterMl, Integer brewTimeSeconds, User user, Coffee coffee) {
         this.name = name;
+        this.brewMethod = brewMethod;
         this.description = description;
         this.coffeeGrams = coffeeGrams;
         this.waterMl = waterMl;
